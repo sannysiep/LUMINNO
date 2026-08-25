@@ -1,0 +1,9 @@
+/* Kill black page-transition overlay on every page */
+.fade-screen,
+.fade-screen.show {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
+}

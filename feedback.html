@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMI - Feedback</title>
+    <link rel="stylesheet" href="feedback.css">
+    <link rel="stylesheet" href="no_fade.css">
+    <script src="bg_early.js"></script>
+</head>
+<body>
+<section class="hero">
+    <a href="lakornHP.php" class="back-button fade-link">
+        <img src="https://cdn.phototourl.com/free/2026-07-02-69a261d8-3dde-4014-bc73-028324669c15.png" alt="Back">
+    </a>
+    <h1>Send Feedback</h1>
+    <div id="stage"></div>
+
+    <div class="form-card">
+        <p class="hint">Tell us what to improve, what you like, or any bugs you found. We read every message.</p>
+
+        <label>Your message</label>
+        <textarea id="fbMessage" rows="7" maxlength="2000" placeholder="What should we improve? Any ideas or problems?"></textarea>
+
+        <p id="fbMsg" class="msg"></p>
+        <button type="button" id="fbSubmit" class="btn-primary">Send Feedback</button>
+    </div>
+</section>
+
+<div class="fade-screen"></div>
+<script src="feedback.js"></script>
+</body>
+</html>
