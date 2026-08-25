@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Background</title>
+    <link rel="stylesheet" href="background.css">
+    <link rel="stylesheet" href="no_fade.css">
+    <script src="bg_early.js"></script>
+</head>
+
+<body>
+
+<div class="hero">
+
+    <div class="top-bar">
+        <a href="lakornHP.php" class="back fade-link">
+            <img src="https://cdn.phototourl.com/free/2026-07-02-69a261d8-3dde-4014-bc73-028324669c15.png">
+        </a>
+    </div>
+
+    <div class="icon-container">
+        <div class="icon" id="clearBackground">
+            <img src="https://cdn.phototourl.com/free/2026-07-02-02bd11ab-31aa-410c-972c-580df970a4cc.png">
+            <p>Clear Background</p>
+        </div>
+        <div class="icon" id="restoreBackground">
+            <img src="https://cdn.phototourl.com/member/2026-07-04-e5f1f64b-234c-4c10-8fda-cbda390c3a00.png">
+            <p>Restore Default</p>
+        </div>
+        <div class="icon" id="addDesigns">
+            <img src="https://cdn.phototourl.com/free/2026-07-02-c1578f91-44f5-46f1-9507-b33291bc4778.png">
+            <p>Add Designs</p>
+        </div>
+        <div class="icon" id="uploadIcon">
+            <img src="https://cdn.phototourl.com/free/2026-07-02-04eef473-3e58-4b74-9922-4e3915d1949a.png">
+            <p>Upload Background</p>
+        </div>
+    </div>
+
+    <div id="uploadBox">
+        <h3>Upload Background</h3>
+        <label class="file-label">
+            Choose Image
+            <input type="file" id="imageFile" accept="image/*">
+        </label>
+        <p id="fileStatus">No file selected</p>
+        <p id="bgFileWarning" class="file-warning"></p>
+        <button id="uploadButton">Apply Background</button>
+    </div>
+
+    <div id="designPanel">
+        <h3>Add Design</h3>
+        <div id="fileUploadContainer">
+            <p class="warning-text">Note: Use a picture with a transparent or white background (PNG / JPG only).</p>
+            <input type="file" id="puppetFile" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif">
+        </div>
+        <p id="screenInfo"></p>
+        <p id="designFileWarning" class="file-warning"></p>
+        <div id="puppetControls" style="display:none;">
+            <input id="puppetName" placeholder="Design Name">
+            <div class="size-group">
+                <input type="number" id="posX" placeholder="X Pos (px)">
+                <input type="number" id="posY" placeholder="Y Pos (bottom px)">
+            </div>
+            <div class="size-group">
+                <input type="number" id="puppetWidth" placeholder="Width (px)">
+                <input type="number" id="puppetHeight" placeholder="Height (px)">
+            </div>
+            <button id="suggestSizeBtn">Suggest Size to Prevent Stretching</button>
+            <button id="savePuppet">Place Design</button>
+        </div>
+    </div>
+    
+    <div id="stage"></div>
+    
+    <div id="designsToggle">
+        <img src="https://cdn.phototourl.com/member/2026-07-05-8cc15e91-70ab-43b0-9ab7-78c55b63c277.png">
+        <span>Designs</span>
+    </div>
+    <div id="rightDesignsPanel">
+        <h3 style="text-align: center; margin-top: 0;">Background Designs</h3>
+        <div id="designsList"></div>
+    </div>
+</div>
+
+<div class="fade-screen"></div>
+<script src="background.js"></script>
+
+</body>
+</html>

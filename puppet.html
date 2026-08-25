@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMI - Puppet Designs</title>
+    <link rel="stylesheet" href="puppet.css">
+    <link rel="stylesheet" href="no_fade.css">
+    <script src="bg_early.js"></script>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+
+<section class="hero">
+    <a href="lakornHP.php" class="back-button fade-link">
+        <img src="https://cdn.phototourl.com/free/2026-07-02-69a261d8-3dde-4014-bc73-028324669c15.png" alt="Back">
+    </a>
+    <h1>Puppet Designs</h1>
+    <div id="stage"></div>
+
+    <div class="upload-container">
+        <div class="upload-icon-row">
+            <div id="uploadPuppetIcon" class="icon">
+                <img src="https://cdn.phototourl.com/free/2026-07-02-c1578f91-44f5-46f1-9507-b33291bc4778.png" alt="Upload">
+                <p>Upload Puppet</p>
+            </div>
+            <span class="info-star">*
+                <span class="tooltip">3D files only (GLB / GLTF). PNG/JPG not allowed.</span>
+            </span>
+        </div>
+    </div>
+
+    <div id="designPanel" class="design-panel">
+        <h3>Upload 3D Puppet</h3>
+        <div id="fileUploadContainer">
+            <p class="warning-text">3D files only (GLB / GLTF recommended)</p>
+            <input type="file" id="puppetFile" accept=".glb,.gltf,model/gltf-binary,model/gltf+json">
+        </div>
+        <p id="screenInfo"></p>
+        <p id="fileWarning" class="file-warning"></p>
+
+        <div id="puppetControls" style="display:none;">
+            <input id="puppetName" class="full-input" placeholder="Character Name">
+            <div class="size-group">
+                <input type="number" id="posX" placeholder="X Pos (px)">
+                <input type="number" id="posY" placeholder="Y Pos (bottom px)">
+            </div>
+            <div class="size-group">
+                <input type="number" id="puppetWidth" placeholder="Width (px)">
+                <input type="number" id="puppetHeight" placeholder="Height (px)">
+            </div>
+            <div class="button-row">
+                <button id="suggestSizeBtn">Suggest Size to Prevent Stretching</button>
+                <button id="savePuppetBtn">Place Puppet</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="workspace">
+    <h2>3D Puppet Workspace</h2>
+    <p class="workspace-description">
+        Rotate the model below. Place Puppet puts a black silhouette on the stage.
+    </p>
+
+    <div class="viewer-container" id="viewerContainer">
+        <div class="cad-grid"></div>
+        <model-viewer
+            id="modelViewer"
+            camera-controls
+            shadow-intensity="1"
+            exposure="1"
+            interaction-prompt="none"
+            style="background-color: transparent;">
+        </model-viewer>
+        <img id="planePreview" alt="preview" style="display:none;">
+        <div id="emptyViewer">
+            Upload a GLB or GLTF file to see it here.<br>
+            <span style="font-size:14px;color:#666;">(Best results with .glb)</span>
+        </div>
+    </div>
+
+    <div class="viewer-actions">
+        <button id="clear3DBtn">Clear 3D Model</button>
+    </div>
+</section>
+
+<button id="designsToggle" class="designs-toggle">
+    <img src="https://cdn.phototourl.com/member/2026-07-05-8cc15e91-70ab-43b0-9ab7-78c55b63c277.png" alt="Designs">
+    <span>Designs</span>
+</button>
+
+<aside id="rightDesignsPanel" class="designs-panel">
+    <div class="panel-header">
+        <h2>Puppet Designs</h2>
+        <button id="closeDesigns" class="close-panel">×</button>
+    </div>
+    <p>Silhouettes appear here, on Background, and on Home.</p>
+    <div id="designsList"></div>
+</aside>
+
+<div class="fade-screen"></div>
+<script src="puppet.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMI - LCD Scripts</title>
+    <link rel="stylesheet" href="lcd.css">
+    <link rel="stylesheet" href="no_fade.css">
+    <script src="bg_early.js"></script>
+</head>
+<body class="locked">
+
+<section class="hero">
+    <a href="lakornHP.php" class="back-button fade-link">
+        <img src="https://cdn.phototourl.com/free/2026-07-02-69a261d8-3dde-4014-bc73-028324669c15.png" alt="Back">
+    </a>
+    <h1>LCD Scripts</h1>
+    <div id="stage"></div>
+
+    <div class="upload-container">
+        <div class="upload-icon-row">
+            <div id="starterCodeIcon" class="icon">
+                <img src="https://cdn.phototourl.com/free/2026-08-18-ff25d951-b95c-4c71-97ca-4357864c8cd5.png" alt="Starter Code" id="starterCodeImg">
+                <p>Starter Code</p>
+            </div>
+            <div id="scriptIcon" class="icon">
+                <img src="https://cdn.phototourl.com/free/2026-08-18-108ea48a-f500-47d9-aba2-2f71583d3de6.png" alt="Script" id="scriptImg">
+                <p>Script</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="workspace" id="workspace" style="display:none;">
+    <h2 id="workspaceTitle">Arduino Starter Code</h2>
+    <p class="workspace-description" id="workspaceDesc">
+        Basic LiquidCrystal_I2C setup. Copy and adapt for your project.
+    </p>
+
+    <div id="starterPanel" class="code-panel" style="display:none;">
+        <div class="code-toolbar">
+            <span class="code-label">Arduino · LiquidCrystal_I2C</span>
+            <button id="copyStarterBtn" class="copy-btn">Copy Code</button>
+        </div>
+        <pre id="starterCodeDisplay" class="code-display"><code class="lang-cpp"></code></pre>
+    </div>
+
+    <div id="scriptPanel" class="code-panel" style="display:none;">
+        <div class="lcd-select-section">
+            <h3>Select LCD Type</h3>
+            <p class="hint">Choose your display size. Text will be split into lines that fit.</p>
+            <div class="lcd-grid" id="lcdGrid"></div>
+        </div>
+
+        <div id="scriptInputSection" style="display:none;">
+            <h3>Your Message</h3>
+            <p class="hint">Type or paste your text. We only show how it fits on the LCD — you write the Arduino code yourself.</p>
+            <textarea id="scriptInput" class="script-textarea" placeholder="Type your message here…
+
+Example:
+Once upon a time, in a beautiful kingdom…"></textarea>
+
+            <div class="gen-row">
+                <button id="generateBtn" class="generate-btn">Format Lines</button>
+            </div>
+        </div>
+
+        <div id="generatedSection" style="display:none;">
+            <h3>LCD Line Layout</h3>
+            <p class="hint">Each block is one screen. Use these lines with lcd.setCursor and lcd.print in your own code.</p>
+            <div id="lcdPreview" class="lcd-preview"></div>
+
+            <div class="code-toolbar" style="margin-top:18px;">
+                <span class="code-label">Plain text (one line per row)</span>
+                <button id="copyLinesBtn" class="copy-btn">Copy Lines</button>
+            </div>
+            <pre id="linesDisplay" class="code-display lines-plain"><code></code></pre>
+        </div>
+    </div>
+</section>
+
+<div class="fade-screen"></div>
+<script src="lcd.js"></script>
+</body>
+</html>

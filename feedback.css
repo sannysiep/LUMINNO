@@ -1,0 +1,97 @@
+* { box-sizing: border-box; }
+html, body {
+    margin: 0; padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+    color: white; background: black;
+}
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, textarea { font-family: inherit; }
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 16px 40px;
+    /* Always default background for this page */
+    background-image: url("https://cdn.phototourl.com/free/2026-07-02-1ca33f30-460f-4b52-85ab-0fd7c1a21fbf.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: black;
+}
+#stage {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 5;
+}
+
+.back-button {
+    position: absolute; top: 25px; left: 25px;
+    width: 55px; height: 55px;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 10px; transition: 0.3s; z-index: 20;
+}
+.back-button img { width: 40px; height: 40px; object-fit: contain; }
+.back-button:hover { transform: scale(1.1); background: rgba(255,255,255,0.1); }
+
+.hero h1 {
+    margin: 10px 0 28px;
+    font-size: 36px; text-align: center;
+    text-shadow: 2px 2px 8px black;
+    position: relative; z-index: 10;
+}
+
+.form-card {
+    position: relative; z-index: 10;
+    width: 100%; max-width: 520px;
+    padding: 24px 22px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+}
+.hint {
+    margin: 0 0 16px;
+    font-size: 14px; opacity: 0.9;
+    text-shadow: 1px 1px 3px black;
+}
+label {
+    display: block; margin-bottom: 6px;
+    font-size: 14px; opacity: 0.9;
+}
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.5;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+textarea:focus {
+    outline: none;
+    border-color: rgba(255,255,255,0.5);
+}
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    border: none; border-radius: 8px;
+    background: #b1a0a6; color: #1a1718;
+    font-weight: bold; font-size: 16px;
+    cursor: pointer; transition: 0.2s;
+}
+.btn-primary:hover { background: #c9b8be; }
+.msg { min-height: 20px; font-size: 14px; margin: 8px 0; }
+.msg.ok  { color: #8dffb0; }
+.msg.err { color: #ff8a8a; }
+
+.fade-screen {
+    position: fixed; inset: 0;
+    background: black; opacity: 0;
+    pointer-events: none; z-index: 1000;
+}
